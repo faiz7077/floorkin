@@ -45,4 +45,6 @@ Use the same LiveKit project for both. To run the app locally without touching t
 - Every live service once: `cd agent && uv run python -m scripts.check`
 - A real call with two scripted callers (start the AI participants first): `cd agent && uv run python -m scripts.call_test`
 
-The last two use a little of your LiveKit credit.
+- Up to five people in real Chrome windows, with speech, reconnects and mic failures (start both parts first): `cd web && npm run e2e`. Add `BASE=https://your-site` to test a deployed copy.
+
+All but the first use a little of your LiveKit credit.

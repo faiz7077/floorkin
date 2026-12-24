@@ -81,7 +81,7 @@ export function People({ people, state }: { people: Person[]; state: CallState }
           <Tile
             key={p.id} p={p}
             status={p.ai
-              ? state.muted ? "muted" : state.states[p.name] ?? "listening"
+              ? !state.ready ? "joining" : state.muted ? "muted" : state.states[p.name] ?? "listening"
               : p.speaking ? "speaking" : p.micOff ? "muted" : "listening"}
           />
         ))}

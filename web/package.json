@@ -1,7 +1,13 @@
 {
   "name": "floorkin-web",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "typecheck": "tsc --noEmit" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "e2e": "for t in mic-toggle mic-reconnect mic-problems rejoin full-call call; do node e2e/$t.mjs || exit 1; done"
+  },
   "dependencies": {
     "@livekit/components-react": "^2.9.26",
     "livekit-client": "^2.26.3",
@@ -10,5 +16,11 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
-  "devDependencies": { "@types/node": "^24", "@types/react": "^19", "@types/react-dom": "^19", "typescript": "^5" }
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5"
+  }
 }

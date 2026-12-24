@@ -1,0 +1,24 @@
+// A full call: five people, all with open mics, talking over each other; a sixth is turned away.
+import { check, finish, launch, lines, log, person, sleep, speak, statuses, until } from "./lib.mjs";
+const room = `call-f${Date.now().toString(36)}`; const browser = await launch();
+const names = ["Asha", "Ben", "Priya", "Ravi", "Meera"];
+const first = await person(browser, names[0], room);
+const all = [first, ...await Promise.all(names.slice(1).map((n) => person(browser, n, room)))];
+check(await until(async () => (await first.locator(".tile").count()) === 7, 30000), "five people and both AIs");
+const sixth = await person(browser, "Sixth", room, { join: false });
+await sixth.getByLabel("Your first name").fill("Sixth"); await sixth.getByRole("button", { name: "Join call" }).click();
+check(await until(async () => (await sixth.locator(".error").count()) > 0, 20000), "a sixth person is told: " + (await sixth.locator(".error").allInnerTexts()));
+const has = (p, re) => async () => (await lines(p)).some((l) => re.test(l));
+await Promise.all([speak(all[0], "slides"), speak(all[1], "tonight"), speak(all[2], "stop"), speak(all[3], "nz"), speak(all[4], "task")]);
+check(await until(async () => { const l = await lines(first); return names.every((n) => l.some((x) => x.startsWith(n))); }, 10000), "five people at once are all transcribed: " + (await lines(first)).map((l) => l.slice(0, 28)).join(" · "));
+await sleep(4000);
+await speak(all[4], "debate");
+check(await until(async () => { const l = await lines(all[1]); return l.some((x) => /^Nova: /.test(x)) && l.some((x) => /^Rex: /.test(x)); }, 50000), "both named AIs debate, one after the other");
+await first.screenshot({ path: "e2e/shots/five.png" });
+await until(async () => { const s = await statuses(first); return s.Nova === "listening" && s.Rex === "listening"; }, 30000);
+await Promise.all([speak(all[3], "capital"), sleep(1500).then(() => speak(all[2], "tonight"))]);
+check(await until(has(all[0], /^Nova: .*canberra/i), 15000), "Nova waits for both to finish, then answers");
+const seen = await Promise.all(all.map(lines)); check(seen.every((l) => l.join() === seen[0].join()), "all five see the same transcript");
+seen[0].forEach((l) => console.log("       ", l));
+for (const p of all) if (p.errors.length) log("page error", p.errors.slice(0, 2));
+await browser.close(); finish();

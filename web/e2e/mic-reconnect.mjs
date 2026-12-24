@@ -1,0 +1,28 @@
+// Lost connections
+import { check, finish, launch, log, person, sleep, statuses, until } from "./lib.mjs";
+const browser = await launch();
+const micButton = (p) => p.locator(".mic");
+const live = (p) => p.evaluate(() => window.__mic.live.filter((t) => t.readyState === "live").length);
+const label = (p) => micButton(p).innerText();
+const notices = (p) => p.locator(".notice").allInnerTexts().then((x) => x.join(" / "));
+const room = `call-b${Date.now().toString(36)}`;
+const [asha, ben] = await Promise.all([person(browser, "Asha", room), person(browser, "Ben", room)]);
+await until(async () => (await label(asha)) === "Mic on" && (await label(ben)) === "Mic on");
+await micButton(asha).click(); await until(async () => (await label(asha)) === "Muted");
+const sockets = await asha.evaluate(() => window.__net.count);
+await Promise.all([asha, ben].map((p) => p.evaluate(() => window.__cut(3000))));
+check(await until(async () => /Reconnecting/.test(await notices(asha)), 4000), "a lost connection is shown");
+check(await until(async () => !/Reconnecting/.test(await notices(asha)) && !/Reconnecting/.test(await notices(ben)), 25000), "both reconnect by themselves");
+check((await asha.evaluate(() => window.__net.count)) > sockets, "with a new connection");
+await sleep(2500);
+check((await label(asha)) === "Muted" && (await live(asha)) === 0, "a muted mic stays muted after reconnecting");
+check((await label(ben)) === "Mic on" && (await live(ben)) === 1, "a live mic stays on after reconnecting");
+check(await until(async () => (await statuses(ben)).Asha === "muted" && (await statuses(asha)).Ben === "listening", 8000), "and both see that correctly " + JSON.stringify([await statuses(ben), await statuses(asha)]));
+await asha.keyboard.press("m");
+check(await until(async () => (await label(asha)) === "Mic on" && (await statuses(ben)).Asha === "listening"), "the muted mic can be turned on again");
+await asha.locator(".danger").click();
+check(await until(() => asha.getByText("You left the call").isVisible(), 4000), "leaving shows the end page");
+check(await until(async () => (await live(asha)) === 0, 3000), "and releases the mic");
+await asha.screenshot({ path: "e2e/shots/ended.png" });
+await browser.close();
+finish();

@@ -203,7 +203,7 @@ function InCall({ session, state }: { session: Session; state: CallState }) {
     mic.problem && <p key="mic" role="alert" className="notice bad"><span>{MIC_HELP[mic.problem]}</span><button className="round small" aria-label="Dismiss" onClick={mic.dismiss}><Icon name="close" /></button></p>,
     trouble && <p key="ai" role="alert" className="notice bad"><span>{TROUBLE[trouble.code]}</span><button className="round small" aria-label="Dismiss" onClick={() => hideTrouble(trouble.id)}><Icon name="close" /></button></p>,
     online && state.asleep && !aiHere && <p key="asleep" role="status" className="notice"><span>Nova and Rex left because nobody had spoken for a while.</span><button onClick={wake}>Bring them back</button></p>,
-    online && !aiHere && !state.asleep && <p key="wait" role="status" className="notice">Nova and Rex are on their way. This can take up to 20 seconds.</p>,
+    online && !ready && !state.asleep && <p key="wait" role="status" className="notice">Nova and Rex are on their way. This can take up to 20 seconds.</p>,
   ].filter(Boolean);
 
   return (
