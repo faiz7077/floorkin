@@ -30,8 +30,9 @@ def heard_part(s: _Sentence) -> str:
 
 
 class Mouth:
-    def __init__(self, tts, source: rtc.AudioSource):
-        self.tts = tts
+    def __init__(self, tts, source: rtc.AudioSource, voice: str):
+        self.tts = tts  # shared by every AI in the call
+        self.voice = voice
         self.source = source
         self.gain = 1.0
         self._stop = asyncio.Event()
@@ -92,7 +93,11 @@ class Mouth:
 
     async def _synthesise(self, sentence: str, queue: asyncio.Queue) -> None:
         item = _Sentence(sentence)
-        async with self.tts.synthesize(sentence) as stream:
+        # A stream keeps the voice it was opened with, so another AI can use the same connection next.
+        self.tts.update_options(voice=self.voice)
+        async with self.tts.stream() as stream:
+            stream.push_text(sentence)
+            stream.end_input()
             async for audio in stream:
                 item.seconds += audio.frame.duration
                 await queue.put((item, audio.frame))

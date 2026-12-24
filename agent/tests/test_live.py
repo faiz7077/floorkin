@@ -37,12 +37,21 @@ class FakeSource:
 
 
 class FakeTTS:
-    def synthesize(self, text):
+    def __init__(self):
+        self.voice, self.said = None, []
+
+    def update_options(self, voice):
+        self.voice = voice
+
+    def stream(tts):
         class Stream:
+            voice, text = tts.voice, ""
+            def push_text(s, text): s.text += text
+            def end_input(s): tts.said.append((s.voice, s.text))
             async def __aenter__(s): return s
             async def __aexit__(s, *_): pass
             async def __aiter__(s):
-                for _ in text.split():  # 100 ms of audio per word
+                for _ in s.text.split():  # 100 ms of audio per word
                     data = np.full(RATE // 10, 8000, np.int16).tobytes()
                     yield type("A", (), {"frame": rtc.AudioFrame(data, RATE, 1, RATE // 10)})
         return Stream()
@@ -70,7 +79,8 @@ class FakeBrain:
 class Call:
     def __init__(self, **kw):
         self.events, self.source = [], FakeSource()
-        mouths = {n: Mouth(FakeTTS(), self.source) for n in ("Nova", "Rex")}
+        self.tts = FakeTTS()  # shared, as in a real call
+        mouths = {n: Mouth(self.tts, self.source, f"{n} voice") for n in ("Nova", "Rex")}
         self.c = Conductor(["Nova", "Rex"], FakeBrain(**kw), mouths, self.events.append, tick=0.01)
 
     async def __aenter__(self):
@@ -177,3 +187,16 @@ async def test_notes_are_shared_and_failures_are_explained():
         await asyncio.sleep(0.02)
         last = [e for e in call.events if e["type"] == "notes"][-1]
         assert last["text"] == "Summary" and not last["busy"]  # the old notes stay
+
+
+async def test_each_ai_keeps_its_own_voice_on_the_shared_connection():
+    async with Call(text="Short answer.") as call:
+        for name in ("Nova", "Rex", "Nova"):
+            call.tts.said.clear()
+            call.c.typed("Asha", f"{name}, what do you think?")
+            for _ in range(300):
+                if call.tts.said:
+                    break
+                await asyncio.sleep(0.01)
+            assert call.tts.said == [(f"{name} voice", "Short answer.")]
+            await asyncio.sleep(0.6)

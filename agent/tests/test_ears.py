@@ -61,7 +61,7 @@ async def test_closes_after_a_silence_and_opens_again():
     stt.streams[0].events.put_nowait(NS(type=SpeechEventType.FINAL_TRANSCRIPT, alternatives=[NS(text="Hello.")]))
     await asyncio.sleep(0)
     words.stop()
-    for _ in range(900):
+    for _ in range(400):
         words.push(FRAME)
     await asyncio.sleep(0.01)
     assert not stt.streams[0].closed and log.said == [("Asha", "Hello.")]

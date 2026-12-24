@@ -16,7 +16,7 @@ from livekit.agents import vad as vad_api
 from .conductor import Conductor
 
 log = logging.getLogger("groupcall")
-STT_IDLE_SECONDS = 10.0
+STT_IDLE_SECONDS = 5.0  # LiveKit limits how many can be open at once (5 on the free plan)
 PREROLL_SECONDS = 1.0  # sound kept from just before speech was noticed, so no word is lost
 
 

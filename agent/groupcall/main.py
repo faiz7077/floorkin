@@ -5,6 +5,7 @@ import json
 import logging
 import os
 
+import openai.lib.streaming.chat  # noqa: F401  loaded early, or it stalls the first call
 from dotenv import load_dotenv
 from livekit import api, rtc
 from livekit.agents import AgentServer, AutoSubscribe, JobContext, cli, inference
@@ -30,7 +31,7 @@ def is_human(p: rtc.RemoteParticipant) -> bool:
     return p.identity.startswith("human-")
 
 
-async def connect_mouth(persona: Persona, room_name: str) -> tuple[rtc.Room, Mouth]:
+async def connect_mouth(persona: Persona, room_name: str, tts: inference.TTS) -> tuple[rtc.Room, Mouth]:
     """Each AI gets its own connection, so it shows up as a real participant."""
     token = (
         api.AccessToken()
@@ -41,14 +42,12 @@ async def connect_mouth(persona: Persona, room_name: str) -> tuple[rtc.Room, Mou
     )
     room = rtc.Room()
     await room.connect(os.environ["LIVEKIT_URL"], token, rtc.RoomOptions(auto_subscribe=False))
-    tts = inference.TTS("cartesia/sonic-3", voice=persona.voice)
-    tts.prewarm()
     source = rtc.AudioSource(tts.sample_rate, tts.num_channels, queue_size_ms=200)
     track = rtc.LocalAudioTrack.create_audio_track("voice", source)
     await room.local_participant.publish_track(
         track, rtc.TrackPublishOptions(source=rtc.TrackSource.SOURCE_MICROPHONE)
     )
-    return room, Mouth(tts, source)
+    return room, Mouth(tts, source, persona.voice)
 
 
 @server.rtc_session(agent_name=AGENT_NAME)
@@ -81,7 +80,11 @@ async def entrypoint(ctx: JobContext) -> None:
         log.warning("the AI participants are already here")
         ctx.shutdown("already running")
         return
-    connected = await asyncio.gather(*(connect_mouth(p, ctx.room.name) for p in PERSONAS))
+    # One voice connection for both AIs: they never speak at once, and LiveKit limits how many a
+    # project may hold (5 on the free plan).
+    tts = inference.TTS("cartesia/sonic-3", voice=PERSONAS[0].voice)
+    tts.prewarm()
+    connected = await asyncio.gather(*(connect_mouth(p, ctx.room.name, tts) for p in PERSONAS))
     mouths = {p.name: mouth for p, (_, mouth) in zip(PERSONAS, connected)}
     conductor = Conductor([p.name for p in PERSONAS], Brain(PERSONAS), mouths, outbox.put_nowait)
 
@@ -171,7 +174,7 @@ async def entrypoint(ctx: JobContext) -> None:
         for task in list(background):
             task.cancel()
         await conductor.aclose()
-        await asyncio.gather(*(room.disconnect() for room, _ in connected))
+        await asyncio.gather(tts.aclose(), *(room.disconnect() for room, _ in connected))
 
     ctx.add_shutdown_callback(cleanup)
     spawn(send())
