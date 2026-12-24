@@ -11,6 +11,7 @@ One conductor hears every person on a separate audio track, keeps one shared tra
 - Every choice to speak or stay quiet is shown, with the reason.
 - Type instead of talking, get shared notes, and download the transcript. Nothing is stored after the call.
 - Muting releases the microphone. A reconnect never turns a muted mic back on.
+- On LiveKit's free plan the AIs can be in about two calls at once. In a third call people can talk, and the AIs join when they're free.
 - Speech-to-text only runs while someone is talking, which keeps long calls cheap.
 
 ## Run it

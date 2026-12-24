@@ -19,8 +19,12 @@ export async function POST(request: Request) {
       dispatches.listDispatch(room),
     ]);
     const here = people.some((p) => p.identity.startsWith("ai-"));
-    const coming = existing.some((d) => d.state?.jobs.some((j) => PENDING_OR_RUNNING.includes(j.state?.status ?? 0)));
-    if (!here && !coming) await dispatches.createDispatch(room, process.env.AGENT_NAME || "floorkin");
+    const agent = process.env.AGENT_NAME || "floorkin";
+    // A request without a job is waiting for a free agent. LiveKit keeps it, so asking again would
+    // only put duplicates in the queue.
+    const coming = existing.some((d) => d.agentName === agent
+      && (!d.state?.jobs.length || d.state.jobs.some((j) => PENDING_OR_RUNNING.includes(j.state?.status ?? 0))));
+    if (!here && !coming) await dispatches.createDispatch(room, agent);
     return Response.json({ status: here ? "here" : "coming" });
   } catch {
     return Response.json({ error: "Couldn't reach LiveKit." }, { status: 502 });

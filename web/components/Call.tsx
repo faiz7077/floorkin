@@ -16,6 +16,7 @@ const TROUBLE: Record<Trouble, string> = {
   notes: "The notes couldn’t be written. Try again in a moment.",
 };
 const WAKE_AFTER = 25_000; // a cold start takes up to about 20 seconds
+const SLOW_AFTER = 25_000;
 
 type Session = { room: Room; token: string; micOn: boolean; since: number };
 
@@ -141,6 +142,14 @@ function InCall({ session, state }: { session: Session; state: CallState }) {
     return () => clearInterval(timer);
   }, [online, aiHere, state.asleep, first, wake]);
 
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    setSlow(false);
+    if (!online || ready || state.asleep) return;
+    const timer = setTimeout(() => setSlow(true), SLOW_AFTER);
+    return () => clearTimeout(timer);
+  }, [online, ready, state.asleep]);
+
   // M mutes and unmutes, unless the person is typing.
   const { toggle } = mic;
   const toggleRef = useRef(toggle);
@@ -203,7 +212,7 @@ function InCall({ session, state }: { session: Session; state: CallState }) {
     mic.problem && <p key="mic" role="alert" className="notice bad"><span>{MIC_HELP[mic.problem]}</span><button className="round small" aria-label="Dismiss" onClick={mic.dismiss}><Icon name="close" /></button></p>,
     trouble && <p key="ai" role="alert" className="notice bad"><span>{TROUBLE[trouble.code]}</span><button className="round small" aria-label="Dismiss" onClick={() => hideTrouble(trouble.id)}><Icon name="close" /></button></p>,
     online && state.asleep && !aiHere && <p key="asleep" role="status" className="notice"><span>Nova and Rex left because nobody had spoken for a while.</span><button onClick={wake}>Bring them back</button></p>,
-    online && !ready && !state.asleep && <p key="wait" role="status" className="notice">Nova and Rex are on their way. This can take up to 20 seconds.</p>,
+    online && !ready && !state.asleep && <p key="wait" role="status" className="notice">{slow ? "Nova and Rex are taking longer than usual. They may be busy in other calls, and will join when they’re free. You can talk in the meantime." : "Nova and Rex are on their way. This can take up to 20 seconds."}</p>,
   ].filter(Boolean);
 
   return (
