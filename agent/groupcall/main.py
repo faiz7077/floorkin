@@ -177,6 +177,8 @@ async def entrypoint(ctx: JobContext) -> None:
     spawn(send())
     spawn(conductor.run())
     spawn(leave_if_idle())
+    if not names:  # everyone left while the AIs were on their way
+        spawn(close_if_empty())
 
 
 if __name__ == "__main__":

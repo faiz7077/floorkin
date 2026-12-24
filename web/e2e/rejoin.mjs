@@ -1,5 +1,5 @@
 // Leaving and coming back, and AIs that vanish. Muted people, so it costs nothing.
-import { RoomServiceClient } from "livekit-server-sdk";
+import { AgentDispatchClient, RoomServiceClient } from "livekit-server-sdk";
 import { BASE, check, finish, launch, log, person, sleep, until } from "./lib.mjs";
 process.loadEnvFile(new URL("../../agent/.env", import.meta.url));
 const rooms = new RoomServiceClient(process.env.LIVEKIT_URL, process.env.LIVEKIT_API_KEY, process.env.LIVEKIT_API_SECRET);
@@ -21,6 +21,14 @@ async function vanish() {
   await p.getByLabel("Type to the group").fill("hello all", { timeout: 5000 }); await p.keyboard.press("Enter");
   check(await until(async () => (await q.locator(".line").count()) > 0, 5000), "and they hear people again");
 }
+async function nobodyThere() {
+  const room = `call-n-${id}`; const { LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET } = process.env;
+  await rooms.createRoom({ name: room, emptyTimeout: 60 });
+  await new AgentDispatchClient(LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET).createDispatch(room, process.env.E2E_AGENT ?? "floorkin");
+  const count = async () => (await rooms.listParticipants(room).catch(() => [])).length;
+  const came = await until(async () => (await count()) > 0, 25000);
+  check(came && await until(async () => (await rooms.listRooms([room])).length === 0, 40000), "AIs that arrive after everyone has gone don't stay");
+}
 const bad = await fetch(`${BASE}/api/wake`, { method: "POST", body: JSON.stringify({ token: "x" }) }); check(bad.status === 403, "strangers can't summon the AIs into a call");
-await Promise.all([comeBack(2), comeBack(23), vanish()]);
+await Promise.all([comeBack(2), comeBack(23), vanish(), nobodyThere()]);
 await browser.close(); finish();

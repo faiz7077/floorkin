@@ -1,10 +1,10 @@
-// More calls than the agent can take: the third is told why it waits, and gets the AIs once another ends.
+// More calls than the agent can take: the ones left waiting are told why, and get the AIs once others end.
 // Everyone is muted, so it costs nothing. Meant for a deployed site: BASE=https://your-site node e2e/busy.mjs
 import { check, finish, launch, log, person, sleep, until } from "./lib.mjs";
 const browser = await launch(); const id = Math.random().toString(36).slice(2, 10);
 const has = async (p) => (await p.locator(".tile.nova").count()) === 1 && (await p.locator(".tile.rex").count()) === 1;
 const calls = [];
-for (const n of [1, 2, 3]) { calls.push(await person(browser, "Asha", `call-b${n}-${id}`)); await sleep(1500); }
+for (let n = 1; n <= Number(process.env.CALLS ?? 6); n++) { calls.push(await person(browser, "Asha", `call-b${n}-${id}`)); await sleep(1500); }
 await sleep(27000);
 const waiting = [], served = [];
 for (const p of calls) ((await has(p)) ? served : waiting).push(p);

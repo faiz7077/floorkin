@@ -15,7 +15,7 @@ const TROUBLE: Record<Trouble, string> = {
   reply: "The AI couldn’t reply that time. Try asking again.",
   notes: "The notes couldn’t be written. Try again in a moment.",
 };
-const WAKE_AFTER = 25_000; // a cold start takes up to about 20 seconds
+const WAKE_AFTER = 10_000; // the server only asks again if the last request got stuck
 const SLOW_AFTER = 25_000;
 
 type Session = { room: Room; token: string; micOn: boolean; since: number };

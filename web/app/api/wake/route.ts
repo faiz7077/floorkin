@@ -1,6 +1,7 @@
 import { AgentDispatchClient, RoomServiceClient, TokenVerifier } from "livekit-server-sdk";
 
-const PENDING_OR_RUNNING = [0, 1]; // LiveKit's JobStatus
+const RUNNING = 1; // LiveKit's JobStatus
+const STUCK_AFTER = 8_000; // a free agent takes a request within a second or two
 
 /** Brings the AI participants back to a call they are missing from. */
 export async function POST(request: Request) {
@@ -20,11 +21,15 @@ export async function POST(request: Request) {
     ]);
     const here = people.some((p) => p.identity.startsWith("ai-"));
     const agent = process.env.AGENT_NAME || "floorkin";
-    // A request without a job is waiting for a free agent. LiveKit keeps it, so asking again would
-    // only put duplicates in the queue.
-    const coming = existing.some((d) => d.agentName === agent
-      && (!d.state?.jobs.length || d.state.jobs.some((j) => PENDING_OR_RUNNING.includes(j.state?.status ?? 0))));
-    if (!here && !coming) await dispatches.createDispatch(room, agent);
+    const ours = existing.filter((d) => d.agentName === agent);
+    const fresh = (d: (typeof ours)[number]) => Date.now() - Number((d.state?.createdAt ?? BigInt(0)) / BigInt(1_000_000)) < STUCK_AFTER;
+    const coming = ours.some((d) => fresh(d) || d.state?.jobs.some((j) => j.state?.status === RUNNING));
+    if (!here && !coming) {
+      // A request made while the agent is busy can wait minutes after it is free again. A new one
+      // is taken at once, so swap it.
+      await Promise.all(ours.map((d) => dispatches.deleteDispatch(d.id, room).catch(() => {})));
+      await dispatches.createDispatch(room, agent);
+    }
     return Response.json({ status: here ? "here" : "coming" });
   } catch {
     return Response.json({ error: "Couldn't reach LiveKit." }, { status: 502 });
