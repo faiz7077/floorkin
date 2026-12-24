@@ -1,6 +1,6 @@
 // A full call: five people, all with open mics, talking over each other; a sixth is turned away.
 import { check, finish, launch, lines, log, person, sleep, speak, statuses, until } from "./lib.mjs";
-const room = `call-f${Date.now().toString(36)}`; const browser = await launch();
+const room = `call-f${Math.random().toString(36).slice(2, 10)}`; const browser = await launch();
 const names = ["Asha", "Ben", "Priya", "Ravi", "Meera"];
 const first = await person(browser, names[0], room);
 const all = [first, ...await Promise.all(names.slice(1).map((n) => person(browser, n, room)))];

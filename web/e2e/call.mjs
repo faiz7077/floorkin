@@ -1,7 +1,7 @@
 // Three people in three real browser windows, using the real interface, with real speech.
 import { BASE, check, finish, launch, lines, log, person, sleep, speak, statuses, until } from "./lib.mjs";
 
-const room = `call-t${Date.now().toString(36)}`;
+const room = `call-t${Math.random().toString(36).slice(2, 10)}`;
 const browser = await launch();
 const [asha, ben] = await Promise.all(["Asha", "Ben"].map((n) => person(browser, n, room)));
 const all = [asha, ben];

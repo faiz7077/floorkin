@@ -5,7 +5,7 @@ const micButton = (p) => p.locator(".mic");
 const live = (p) => p.evaluate(() => window.__mic.live.filter((t) => t.readyState === "live").length);
 const label = (p) => micButton(p).innerText();
 const notices = (p) => p.locator(".notice").allInnerTexts().then((x) => x.join(" / "));
-const room = `call-c${Date.now().toString(36)}`;
+const room = `call-c${Math.random().toString(36).slice(2, 10)}`;
 // Joining muted
 const cara = await person(browser, "Cara", room, { join: false });
 await cara.getByRole("button", { name: "Test your mic" }).click();

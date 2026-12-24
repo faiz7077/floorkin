@@ -1,5 +1,5 @@
 "use client";
-import { MediaDeviceFailure, type Room, RoomEvent } from "livekit-client";
+import { ConnectionState, MediaDeviceFailure, type Room, RoomEvent } from "livekit-client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type MicProblem = "blocked" | "missing" | "busy" | "lost" | "silent" | "waiting" | "unsupported" | "failed";
@@ -59,21 +59,30 @@ export function useMic(room: Room, startOn: boolean) {
   }, [me]);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const gone = () => wanted.current && !me.isMicrophoneEnabled && !working.current && room.state === ConnectionState.Connected;
     const check = () => {
       setOn(me.isMicrophoneEnabled);
-      if (wanted.current && !me.isMicrophoneEnabled && !working.current) {
-        wanted.current = false;
-        setProblem("lost");
+      clearTimeout(timer);
+      // A reconnect takes the mic away for a moment and brings it back, so only call it lost if it
+      // stays away.
+      if (gone()) {
+        timer = setTimeout(() => {
+          if (!gone()) return;
+          wanted.current = false;
+          setProblem("lost");
+        }, 1500);
       }
     };
     const silent = () => setProblem("silent");
     const heard = () => { if (me.isSpeaking) setProblem((p) => (p === "silent" ? null : p)); };
-    room.on(RoomEvent.TrackMuted, check).on(RoomEvent.TrackUnmuted, check)
+    room.on(RoomEvent.Reconnected, check).on(RoomEvent.TrackMuted, check).on(RoomEvent.TrackUnmuted, check)
       .on(RoomEvent.LocalTrackPublished, check).on(RoomEvent.LocalTrackUnpublished, check)
       .on(RoomEvent.LocalAudioSilenceDetected, silent).on(RoomEvent.ActiveSpeakersChanged, heard);
     if (wanted.current) set(true);
     return () => {
-      room.off(RoomEvent.TrackMuted, check).off(RoomEvent.TrackUnmuted, check)
+      clearTimeout(timer);
+      room.off(RoomEvent.Reconnected, check).off(RoomEvent.TrackMuted, check).off(RoomEvent.TrackUnmuted, check)
         .off(RoomEvent.LocalTrackPublished, check).off(RoomEvent.LocalTrackUnpublished, check)
         .off(RoomEvent.LocalAudioSilenceDetected, silent).off(RoomEvent.ActiveSpeakersChanged, heard);
     };

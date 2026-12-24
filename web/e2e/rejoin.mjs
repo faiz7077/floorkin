@@ -3,7 +3,7 @@ import { RoomServiceClient } from "livekit-server-sdk";
 import { BASE, check, finish, launch, log, person, sleep, until } from "./lib.mjs";
 process.loadEnvFile(new URL("../../agent/.env", import.meta.url));
 const rooms = new RoomServiceClient(process.env.LIVEKIT_URL, process.env.LIVEKIT_API_KEY, process.env.LIVEKIT_API_SECRET);
-const browser = await launch(); const id = Date.now().toString(36);
+const browser = await launch(); const id = Math.random().toString(36).slice(2, 10);
 const both = (p, ms = 20000) => until(async () => (await p.locator(".tile.nova").count()) === 1 && (await p.locator(".tile.rex").count()) === 1, ms);
 async function comeBack(wait) {
   const room = `call-w${wait}-${id}`; let p = await person(browser, "Asha", room); await both(p);
