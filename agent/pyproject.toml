@@ -10,3 +10,4 @@ dev = ["pytest", "pytest-asyncio"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 pythonpath = ["."]
+testpaths = ["tests"]  # scripts/call_test.py makes a real, paid call
