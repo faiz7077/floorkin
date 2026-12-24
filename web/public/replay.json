@@ -1,0 +1,933 @@
+[
+{
+"t": 0.0,
+"event": {
+"type": "snapshot",
+"lines": [],
+"states": {
+"Nova": "listening",
+"Rex": "listening"
+},
+"muted": false
+}
+},
+{
+"t": 0.0,
+"event": {
+"type": "snapshot",
+"lines": [],
+"states": {
+"Nova": "listening",
+"Rex": "listening"
+},
+"muted": false
+}
+},
+{
+"t": 0.0,
+"event": {
+"type": "snapshot",
+"lines": [],
+"states": {
+"Nova": "listening",
+"Rex": "listening"
+},
+"muted": false
+}
+},
+{
+"t": 1.01,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": true
+}
+},
+{
+"t": 1.31,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay,"
+}
+},
+{
+"t": 1.61,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we"
+}
+},
+{
+"t": 1.92,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we need"
+}
+},
+{
+"t": 2.22,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we need to"
+}
+},
+{
+"t": 2.53,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we need to plan"
+}
+},
+{
+"t": 2.83,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we need to plan the"
+}
+},
+{
+"t": 3.13,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we need to plan the team"
+}
+},
+{
+"t": 3.43,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Okay, we need to plan the team trip."
+}
+},
+{
+"t": 3.43,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": false
+}
+},
+{
+"t": 3.44,
+"event": {
+"type": "line",
+"speaker": "Asha",
+"text": "Okay, we need to plan the team trip.",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 3.74,
+"event": {
+"type": "speaking",
+"speaker": "Ben",
+"on": true
+}
+},
+{
+"t": 3.85,
+"event": {
+"type": "decision",
+"outcome": "quiet",
+"why": "Asha is opening the discussion",
+"agent": null
+}
+},
+{
+"t": 4.05,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Honestly"
+}
+},
+{
+"t": 4.35,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Honestly I"
+}
+},
+{
+"t": 4.65,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Honestly I just"
+}
+},
+{
+"t": 4.96,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Honestly I just want"
+}
+},
+{
+"t": 5.26,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Honestly I just want somewhere"
+}
+},
+{
+"t": 5.56,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Honestly I just want somewhere quiet."
+}
+},
+{
+"t": 5.56,
+"event": {
+"type": "speaking",
+"speaker": "Ben",
+"on": false
+}
+},
+{
+"t": 5.57,
+"event": {
+"type": "line",
+"speaker": "Ben",
+"text": "Honestly I just want somewhere quiet.",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 5.97,
+"event": {
+"type": "decision",
+"outcome": "quiet",
+"why": "Ben is sharing an opinion",
+"agent": null
+}
+},
+{
+"t": 7.07,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": true
+}
+},
+{
+"t": 7.37,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya,"
+}
+},
+{
+"t": 7.68,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya, are"
+}
+},
+{
+"t": 7.98,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya, are you"
+}
+},
+{
+"t": 8.28,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya, are you free"
+}
+},
+{
+"t": 8.59,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya, are you free on"
+}
+},
+{
+"t": 8.89,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya, are you free on the"
+}
+},
+{
+"t": 9.19,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Priya, are you free on the 14th?"
+}
+},
+{
+"t": 9.19,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": false
+}
+},
+{
+"t": 9.19,
+"event": {
+"type": "line",
+"speaker": "Asha",
+"text": "Priya, are you free on the 14th?",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 9.19,
+"event": {
+"type": "decision",
+"outcome": "quiet",
+"why": "Asha is talking to Priya",
+"agent": null
+}
+},
+{
+"t": 10.41,
+"event": {
+"type": "speaking",
+"speaker": "Priya",
+"on": true
+}
+},
+{
+"t": 10.72,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Yeah."
+}
+},
+{
+"t": 10.72,
+"event": {
+"type": "speaking",
+"speaker": "Priya",
+"on": false
+}
+},
+{
+"t": 10.72,
+"event": {
+"type": "line",
+"speaker": "Priya",
+"text": "Yeah.",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 11.72,
+"event": {
+"type": "speaking",
+"speaker": "Ben",
+"on": true
+}
+},
+{
+"t": 12.03,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "So"
+}
+},
+{
+"t": 12.33,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "So where"
+}
+},
+{
+"t": 12.64,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "So where should"
+}
+},
+{
+"t": 12.94,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "So where should we"
+}
+},
+{
+"t": 13.24,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "So where should we even"
+}
+},
+{
+"t": 13.54,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "So where should we even go?"
+}
+},
+{
+"t": 13.54,
+"event": {
+"type": "speaking",
+"speaker": "Ben",
+"on": false
+}
+},
+{
+"t": 13.54,
+"event": {
+"type": "line",
+"speaker": "Ben",
+"text": "So where should we even go?",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 13.94,
+"event": {
+"type": "decision",
+"outcome": "wait",
+"why": "question to the whole group; needs 1.5s of silence",
+"agent": "Nova"
+}
+},
+{
+"t": 15.07,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "thinking"
+}
+},
+{
+"t": 15.07,
+"event": {
+"type": "decision",
+"outcome": "speak",
+"why": "question to the whole group",
+"agent": "Nova"
+}
+},
+{
+"t": 15.87,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "speaking"
+}
+},
+{
+"t": 17.55,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": true
+}
+},
+{
+"t": 17.85,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Yeah,"
+}
+},
+{
+"t": 18.15,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Yeah, right."
+}
+},
+{
+"t": 18.15,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": false
+}
+},
+{
+"t": 18.15,
+"event": {
+"type": "line",
+"speaker": "Asha",
+"text": "Yeah, right.",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 18.16,
+"event": {
+"type": "decision",
+"outcome": "resume",
+"why": "not an interruption",
+"agent": "Nova"
+}
+},
+{
+"t": 21.34,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "listening"
+}
+},
+{
+"t": 21.34,
+"event": {
+"type": "line",
+"speaker": "Nova",
+"text": "Go somewhere you can reach in three hours. Lonavala is easy, and it's cheap midweek.",
+"ai": true,
+"cut": false
+}
+},
+{
+"t": 23.16,
+"event": {
+"type": "speaking",
+"speaker": "Ben",
+"on": true
+}
+},
+{
+"t": 23.46,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Nova,"
+}
+},
+{
+"t": 23.77,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Nova, how"
+}
+},
+{
+"t": 24.07,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Nova, how do"
+}
+},
+{
+"t": 24.37,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Nova, how do we"
+}
+},
+{
+"t": 24.68,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Nova, how do we organise"
+}
+},
+{
+"t": 24.98,
+"event": {
+"type": "interim",
+"speaker": "Ben",
+"text": "Nova, how do we organise it?"
+}
+},
+{
+"t": 24.98,
+"event": {
+"type": "speaking",
+"speaker": "Ben",
+"on": false
+}
+},
+{
+"t": 24.98,
+"event": {
+"type": "line",
+"speaker": "Ben",
+"text": "Nova, how do we organise it?",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 24.98,
+"event": {
+"type": "decision",
+"outcome": "wait",
+"why": "called by name; needs 0.3s of silence",
+"agent": "Nova"
+}
+},
+{
+"t": 25.3,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "thinking"
+}
+},
+{
+"t": 25.3,
+"event": {
+"type": "decision",
+"outcome": "speak",
+"why": "called by name",
+"agent": "Nova"
+}
+},
+{
+"t": 26.1,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "speaking"
+}
+},
+{
+"t": 29.49,
+"event": {
+"type": "speaking",
+"speaker": "Priya",
+"on": true
+}
+},
+{
+"t": 29.79,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Wait,"
+}
+},
+{
+"t": 29.79,
+"event": {
+"type": "decision",
+"outcome": "stop",
+"why": "Priya interrupted",
+"agent": "Nova"
+}
+},
+{
+"t": 30.0,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "listening"
+}
+},
+{
+"t": 30.0,
+"event": {
+"type": "line",
+"speaker": "Nova",
+"text": "I'd plan it in three parts. First pick the date, then book",
+"ai": true,
+"cut": true
+}
+},
+{
+"t": 30.09,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Wait, Asha,"
+}
+},
+{
+"t": 30.4,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Wait, Asha, who"
+}
+},
+{
+"t": 30.7,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Wait, Asha, who has"
+}
+},
+{
+"t": 31.01,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Wait, Asha, who has the"
+}
+},
+{
+"t": 31.31,
+"event": {
+"type": "interim",
+"speaker": "Priya",
+"text": "Wait, Asha, who has the budget?"
+}
+},
+{
+"t": 31.31,
+"event": {
+"type": "speaking",
+"speaker": "Priya",
+"on": false
+}
+},
+{
+"t": 31.32,
+"event": {
+"type": "line",
+"speaker": "Priya",
+"text": "Wait, Asha, who has the budget?",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 31.32,
+"event": {
+"type": "decision",
+"outcome": "quiet",
+"why": "Priya is talking to Asha",
+"agent": null
+}
+},
+{
+"t": 32.82,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": true
+}
+},
+{
+"t": 33.12,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova"
+}
+},
+{
+"t": 33.43,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and"
+}
+},
+{
+"t": 33.73,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex,"
+}
+},
+{
+"t": 34.03,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex, should"
+}
+},
+{
+"t": 34.34,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex, should we"
+}
+},
+{
+"t": 34.64,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex, should we book"
+}
+},
+{
+"t": 34.94,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex, should we book now"
+}
+},
+{
+"t": 35.24,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex, should we book now or"
+}
+},
+{
+"t": 35.55,
+"event": {
+"type": "interim",
+"speaker": "Asha",
+"text": "Nova and Rex, should we book now or later?"
+}
+},
+{
+"t": 35.55,
+"event": {
+"type": "speaking",
+"speaker": "Asha",
+"on": false
+}
+},
+{
+"t": 35.55,
+"event": {
+"type": "line",
+"speaker": "Asha",
+"text": "Nova and Rex, should we book now or later?",
+"ai": false,
+"cut": false
+}
+},
+{
+"t": 35.55,
+"event": {
+"type": "decision",
+"outcome": "wait",
+"why": "called by name; needs 0.3s of silence",
+"agent": "Nova"
+}
+},
+{
+"t": 35.89,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "thinking"
+}
+},
+{
+"t": 35.89,
+"event": {
+"type": "decision",
+"outcome": "speak",
+"why": "called by name",
+"agent": "Nova"
+}
+},
+{
+"t": 36.69,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "speaking"
+}
+},
+{
+"t": 41.22,
+"event": {
+"type": "state",
+"agent": "Nova",
+"state": "listening"
+}
+},
+{
+"t": 41.22,
+"event": {
+"type": "line",
+"speaker": "Nova",
+"text": "Book now. Prices only go up, and a fixed date gets people to commit.",
+"ai": true,
+"cut": false
+}
+},
+{
+"t": 41.54,
+"event": {
+"type": "state",
+"agent": "Rex",
+"state": "thinking"
+}
+},
+{
+"t": 41.54,
+"event": {
+"type": "decision",
+"outcome": "speak",
+"why": "called by name",
+"agent": "Rex"
+}
+},
+{
+"t": 42.34,
+"event": {
+"type": "state",
+"agent": "Rex",
+"state": "speaking"
+}
+},
+{
+"t": 47.53,
+"event": {
+"type": "state",
+"agent": "Rex",
+"state": "listening"
+}
+},
+{
+"t": 47.53,
+"event": {
+"type": "line",
+"speaker": "Rex",
+"text": "Or you lose the deposit when two people drop out. Get a yes from everyone first.",
+"ai": true,
+"cut": false
+}
+}
+]
