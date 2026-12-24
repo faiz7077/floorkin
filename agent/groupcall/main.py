@@ -18,6 +18,9 @@ from .prompts import PERSONAS, Persona
 load_dotenv()
 log = logging.getLogger("groupcall")
 TOPIC = "groupcall"
+# With a name, the agent joins only rooms that ask for it (see web/app/api/token), not every
+# room in the LiveKit project.
+AGENT_NAME = "floorkin"
 EMPTY_ROOM_SECONDS = 20
 server = AgentServer()
 
@@ -47,7 +50,7 @@ async def connect_mouth(persona: Persona, room_name: str) -> tuple[rtc.Room, Mou
     return room, Mouth(tts, source)
 
 
-@server.rtc_session()
+@server.rtc_session(agent_name=AGENT_NAME)
 async def entrypoint(ctx: JobContext) -> None:
     background: set[asyncio.Task] = set()
 

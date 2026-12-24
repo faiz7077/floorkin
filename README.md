@@ -15,6 +15,21 @@ You need Node 20.9+, [uv](https://docs.astral.sh/uv/) and a free [LiveKit Cloud]
 
 No keys yet? Step 3 alone lets you open http://localhost:3000/replay for a sample call.
 
+## Deploy
+
+The two parts run in different places. They only meet through LiveKit, so deploy each on its own.
+
+| Part | Where | Why |
+|---|---|---|
+| `web/` | Vercel | An ordinary Next.js site |
+| `agent/` | LiveKit Cloud | A program that stays running, which Vercel's request-based hosting doesn't suit |
+
+**Web:** import the repo in Vercel and set **Root Directory** to `web`. Add `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and `CALL_PASSCODE` (any word you choose; people need it to join).
+
+**Agent:** install the [LiveKit CLI](https://docs.livekit.io/reference/developer-tools/livekit-cli/), then run `lk cloud auth` and, from `agent/`, `lk agent create`. After later changes, run `lk agent deploy`. LiveKit fills in its own keys.
+
+Use the same LiveKit project for both, and don't leave a local agent running, or it will take some of the calls.
+
 ## Test
 
 - Fast checks, no keys needed: `cd agent && uv run pytest`

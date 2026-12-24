@@ -8,7 +8,7 @@ import { Stage } from "./Stage";
 
 const TOPIC = "groupcall";
 
-export function Call({ room }: { room: string }) {
+export function Call({ room, needsPasscode }: { room: string; needsPasscode: boolean }) {
   const router = useRouter();
   const [session, setSession] = useState<{ url: string; token: string } | null>(null);
   const [error, setError] = useState("");
@@ -16,12 +16,12 @@ export function Call({ room }: { room: string }) {
 
   async function join(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const name = new FormData(e.currentTarget).get("name");
+    const { name, passcode } = Object.fromEntries(new FormData(e.currentTarget));
     setBusy(true);
     setError("");
     try {
       const res = await fetch("/api/token", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room, name }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room, name, passcode }),
       });
       const body = await res.json();
       if (res.ok) setSession(body);
@@ -39,8 +39,14 @@ export function Call({ room }: { room: string }) {
         <p>Nova and Rex are AI participants. What you say is turned into text and sent to AI services so they can reply. Headphones work best.</p>
         <form onSubmit={join}>
           <label htmlFor="name">Your first name</label>
+          <input id="name" name="name" required maxLength={40} autoComplete="given-name" autoFocus />
+          {needsPasscode && (
+            <>
+              <label htmlFor="passcode">Call passcode</label>
+              <input id="passcode" name="passcode" type="password" required autoComplete="off" />
+            </>
+          )}
           <div className="row">
-            <input id="name" name="name" required maxLength={40} autoComplete="given-name" autoFocus />
             <button className="primary" disabled={busy}>{busy ? "Joining…" : "Join"}</button>
           </div>
           {error && <p role="alert" className="error">{error}</p>}
