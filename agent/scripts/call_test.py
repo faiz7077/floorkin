@@ -39,7 +39,7 @@ async def caller(name: str, room_name: str) -> tuple[rtc.Room, rtc.AudioSource]:
     token = (
         api.AccessToken().with_identity(f"human-{uuid.uuid4()}").with_name(name)
         .with_grants(api.VideoGrants(room_join=True, room=room_name))
-        .with_room_config(api.RoomConfiguration(agents=[api.RoomAgentDispatch(agent_name="floorkin")]))
+        .with_room_config(api.RoomConfiguration(agents=[api.RoomAgentDispatch(agent_name=os.getenv("AGENT_NAME") or "floorkin")]))
         .to_jwt()
     )
     room = rtc.Room()

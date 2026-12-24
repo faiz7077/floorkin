@@ -3,7 +3,9 @@
 "t": 0.0,
 "event": {
 "type": "snapshot",
+"call": "3e7116ab",
 "lines": [],
+"names": {},
 "states": {
 "Nova": "listening",
 "Rex": "listening"
@@ -15,7 +17,9 @@
 "t": 0.0,
 "event": {
 "type": "snapshot",
+"call": "3e7116ab",
 "lines": [],
+"names": {},
 "states": {
 "Nova": "listening",
 "Rex": "listening"
@@ -27,7 +31,9 @@
 "t": 0.0,
 "event": {
 "type": "snapshot",
+"call": "3e7116ab",
 "lines": [],
+"names": {},
 "states": {
 "Nova": "listening",
 "Rex": "listening"
@@ -36,7 +42,7 @@
 }
 },
 {
-"t": 1.01,
+"t": 1.0,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -52,7 +58,7 @@
 }
 },
 {
-"t": 1.61,
+"t": 1.63,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -60,7 +66,7 @@
 }
 },
 {
-"t": 1.92,
+"t": 1.94,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -68,7 +74,7 @@
 }
 },
 {
-"t": 2.22,
+"t": 2.25,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -76,7 +82,7 @@
 }
 },
 {
-"t": 2.53,
+"t": 2.56,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -84,7 +90,7 @@
 }
 },
 {
-"t": 2.83,
+"t": 2.87,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -92,7 +98,7 @@
 }
 },
 {
-"t": 3.13,
+"t": 3.19,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -100,7 +106,7 @@
 }
 },
 {
-"t": 3.43,
+"t": 3.49,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -108,7 +114,7 @@
 }
 },
 {
-"t": 3.43,
+"t": 3.49,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -116,9 +122,10 @@
 }
 },
 {
-"t": 3.44,
+"t": 3.54,
 "event": {
 "type": "line",
+"id": 0,
 "speaker": "Asha",
 "text": "Okay, we need to plan the team trip.",
 "ai": false,
@@ -126,7 +133,7 @@
 }
 },
 {
-"t": 3.74,
+"t": 3.85,
 "event": {
 "type": "speaking",
 "speaker": "Ben",
@@ -134,7 +141,7 @@
 }
 },
 {
-"t": 3.85,
+"t": 3.95,
 "event": {
 "type": "decision",
 "outcome": "quiet",
@@ -143,7 +150,7 @@
 }
 },
 {
-"t": 4.05,
+"t": 4.16,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -151,7 +158,7 @@
 }
 },
 {
-"t": 4.35,
+"t": 4.47,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -159,7 +166,7 @@
 }
 },
 {
-"t": 4.65,
+"t": 4.77,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -167,7 +174,7 @@
 }
 },
 {
-"t": 4.96,
+"t": 5.09,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -175,7 +182,7 @@
 }
 },
 {
-"t": 5.26,
+"t": 5.39,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -183,7 +190,7 @@
 }
 },
 {
-"t": 5.56,
+"t": 5.71,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -191,7 +198,7 @@
 }
 },
 {
-"t": 5.56,
+"t": 5.71,
 "event": {
 "type": "speaking",
 "speaker": "Ben",
@@ -199,9 +206,10 @@
 }
 },
 {
-"t": 5.57,
+"t": 5.74,
 "event": {
 "type": "line",
+"id": 1,
 "speaker": "Ben",
 "text": "Honestly I just want somewhere quiet.",
 "ai": false,
@@ -209,7 +217,7 @@
 }
 },
 {
-"t": 5.97,
+"t": 6.15,
 "event": {
 "type": "decision",
 "outcome": "quiet",
@@ -218,7 +226,7 @@
 }
 },
 {
-"t": 7.07,
+"t": 7.24,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -226,7 +234,7 @@
 }
 },
 {
-"t": 7.37,
+"t": 7.55,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -234,7 +242,7 @@
 }
 },
 {
-"t": 7.68,
+"t": 7.86,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -242,7 +250,7 @@
 }
 },
 {
-"t": 7.98,
+"t": 8.18,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -250,7 +258,7 @@
 }
 },
 {
-"t": 8.28,
+"t": 8.49,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -258,7 +266,7 @@
 }
 },
 {
-"t": 8.59,
+"t": 8.8,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -266,7 +274,7 @@
 }
 },
 {
-"t": 8.89,
+"t": 9.11,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -274,7 +282,7 @@
 }
 },
 {
-"t": 9.19,
+"t": 9.43,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -282,7 +290,7 @@
 }
 },
 {
-"t": 9.19,
+"t": 9.43,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -290,9 +298,10 @@
 }
 },
 {
-"t": 9.19,
+"t": 9.43,
 "event": {
 "type": "line",
+"id": 2,
 "speaker": "Asha",
 "text": "Priya, are you free on the 14th?",
 "ai": false,
@@ -300,7 +309,7 @@
 }
 },
 {
-"t": 9.19,
+"t": 9.43,
 "event": {
 "type": "decision",
 "outcome": "quiet",
@@ -309,7 +318,7 @@
 }
 },
 {
-"t": 10.41,
+"t": 10.64,
 "event": {
 "type": "speaking",
 "speaker": "Priya",
@@ -317,7 +326,7 @@
 }
 },
 {
-"t": 10.72,
+"t": 10.95,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -325,7 +334,7 @@
 }
 },
 {
-"t": 10.72,
+"t": 10.95,
 "event": {
 "type": "speaking",
 "speaker": "Priya",
@@ -333,9 +342,10 @@
 }
 },
 {
-"t": 10.72,
+"t": 10.95,
 "event": {
 "type": "line",
+"id": 3,
 "speaker": "Priya",
 "text": "Yeah.",
 "ai": false,
@@ -343,7 +353,7 @@
 }
 },
 {
-"t": 11.72,
+"t": 11.96,
 "event": {
 "type": "speaking",
 "speaker": "Ben",
@@ -351,7 +361,7 @@
 }
 },
 {
-"t": 12.03,
+"t": 12.27,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -359,7 +369,7 @@
 }
 },
 {
-"t": 12.33,
+"t": 12.58,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -367,7 +377,7 @@
 }
 },
 {
-"t": 12.64,
+"t": 12.89,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -375,7 +385,7 @@
 }
 },
 {
-"t": 12.94,
+"t": 13.2,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -383,7 +393,7 @@
 }
 },
 {
-"t": 13.24,
+"t": 13.51,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -391,7 +401,7 @@
 }
 },
 {
-"t": 13.54,
+"t": 13.82,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -399,7 +409,7 @@
 }
 },
 {
-"t": 13.54,
+"t": 13.82,
 "event": {
 "type": "speaking",
 "speaker": "Ben",
@@ -407,9 +417,10 @@
 }
 },
 {
-"t": 13.54,
+"t": 13.83,
 "event": {
 "type": "line",
+"id": 4,
 "speaker": "Ben",
 "text": "So where should we even go?",
 "ai": false,
@@ -417,7 +428,7 @@
 }
 },
 {
-"t": 13.94,
+"t": 14.24,
 "event": {
 "type": "decision",
 "outcome": "wait",
@@ -426,7 +437,7 @@
 }
 },
 {
-"t": 15.07,
+"t": 15.33,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -434,7 +445,7 @@
 }
 },
 {
-"t": 15.07,
+"t": 15.33,
 "event": {
 "type": "decision",
 "outcome": "speak",
@@ -443,7 +454,7 @@
 }
 },
 {
-"t": 15.87,
+"t": 16.15,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -451,7 +462,7 @@
 }
 },
 {
-"t": 17.55,
+"t": 17.84,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -459,7 +470,7 @@
 }
 },
 {
-"t": 17.85,
+"t": 18.15,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -467,7 +478,7 @@
 }
 },
 {
-"t": 18.15,
+"t": 18.45,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -475,7 +486,7 @@
 }
 },
 {
-"t": 18.15,
+"t": 18.45,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -483,9 +494,10 @@
 }
 },
 {
-"t": 18.15,
+"t": 18.45,
 "event": {
 "type": "line",
+"id": 5,
 "speaker": "Asha",
 "text": "Yeah, right.",
 "ai": false,
@@ -493,7 +505,7 @@
 }
 },
 {
-"t": 18.16,
+"t": 18.46,
 "event": {
 "type": "decision",
 "outcome": "resume",
@@ -502,7 +514,7 @@
 }
 },
 {
-"t": 21.34,
+"t": 21.05,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -510,9 +522,10 @@
 }
 },
 {
-"t": 21.34,
+"t": 21.05,
 "event": {
 "type": "line",
+"id": 6,
 "speaker": "Nova",
 "text": "Go somewhere you can reach in three hours. Lonavala is easy, and it's cheap midweek.",
 "ai": true,
@@ -520,7 +533,7 @@
 }
 },
 {
-"t": 23.16,
+"t": 23.46,
 "event": {
 "type": "speaking",
 "speaker": "Ben",
@@ -528,7 +541,7 @@
 }
 },
 {
-"t": 23.46,
+"t": 23.76,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -536,7 +549,7 @@
 }
 },
 {
-"t": 23.77,
+"t": 24.07,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -544,7 +557,7 @@
 }
 },
 {
-"t": 24.07,
+"t": 24.37,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -552,7 +565,7 @@
 }
 },
 {
-"t": 24.37,
+"t": 24.68,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -560,7 +573,7 @@
 }
 },
 {
-"t": 24.68,
+"t": 24.98,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -568,7 +581,7 @@
 }
 },
 {
-"t": 24.98,
+"t": 25.29,
 "event": {
 "type": "interim",
 "speaker": "Ben",
@@ -576,7 +589,7 @@
 }
 },
 {
-"t": 24.98,
+"t": 25.29,
 "event": {
 "type": "speaking",
 "speaker": "Ben",
@@ -584,9 +597,10 @@
 }
 },
 {
-"t": 24.98,
+"t": 25.29,
 "event": {
 "type": "line",
+"id": 7,
 "speaker": "Ben",
 "text": "Nova, how do we organise it?",
 "ai": false,
@@ -594,16 +608,16 @@
 }
 },
 {
-"t": 24.98,
+"t": 25.29,
 "event": {
 "type": "decision",
 "outcome": "wait",
-"why": "called by name; needs 0.3s of silence",
+"why": "Ben called Nova; needs 0.3s of silence",
 "agent": "Nova"
 }
 },
 {
-"t": 25.3,
+"t": 25.59,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -611,16 +625,16 @@
 }
 },
 {
-"t": 25.3,
+"t": 25.6,
 "event": {
 "type": "decision",
 "outcome": "speak",
-"why": "called by name",
+"why": "Ben called Nova",
 "agent": "Nova"
 }
 },
 {
-"t": 26.1,
+"t": 26.4,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -628,7 +642,7 @@
 }
 },
 {
-"t": 29.49,
+"t": 29.8,
 "event": {
 "type": "speaking",
 "speaker": "Priya",
@@ -636,7 +650,7 @@
 }
 },
 {
-"t": 29.79,
+"t": 30.1,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -644,7 +658,7 @@
 }
 },
 {
-"t": 29.79,
+"t": 30.1,
 "event": {
 "type": "decision",
 "outcome": "stop",
@@ -653,7 +667,7 @@
 }
 },
 {
-"t": 30.0,
+"t": 30.3,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -661,9 +675,10 @@
 }
 },
 {
-"t": 30.0,
+"t": 30.3,
 "event": {
 "type": "line",
+"id": 8,
 "speaker": "Nova",
 "text": "I'd plan it in three parts. First pick the date, then book",
 "ai": true,
@@ -671,7 +686,7 @@
 }
 },
 {
-"t": 30.09,
+"t": 30.4,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -679,7 +694,7 @@
 }
 },
 {
-"t": 30.4,
+"t": 30.71,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -687,7 +702,7 @@
 }
 },
 {
-"t": 30.7,
+"t": 31.01,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -695,7 +710,7 @@
 }
 },
 {
-"t": 31.01,
+"t": 31.32,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -703,7 +718,7 @@
 }
 },
 {
-"t": 31.31,
+"t": 31.63,
 "event": {
 "type": "interim",
 "speaker": "Priya",
@@ -711,7 +726,7 @@
 }
 },
 {
-"t": 31.31,
+"t": 31.63,
 "event": {
 "type": "speaking",
 "speaker": "Priya",
@@ -719,9 +734,10 @@
 }
 },
 {
-"t": 31.32,
+"t": 31.67,
 "event": {
 "type": "line",
+"id": 9,
 "speaker": "Priya",
 "text": "Wait, Asha, who has the budget?",
 "ai": false,
@@ -729,7 +745,7 @@
 }
 },
 {
-"t": 31.32,
+"t": 31.67,
 "event": {
 "type": "decision",
 "outcome": "quiet",
@@ -738,7 +754,7 @@
 }
 },
 {
-"t": 32.82,
+"t": 33.18,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -746,7 +762,7 @@
 }
 },
 {
-"t": 33.12,
+"t": 33.49,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -754,7 +770,7 @@
 }
 },
 {
-"t": 33.43,
+"t": 33.8,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -762,7 +778,7 @@
 }
 },
 {
-"t": 33.73,
+"t": 34.11,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -770,7 +786,7 @@
 }
 },
 {
-"t": 34.03,
+"t": 34.42,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -778,7 +794,7 @@
 }
 },
 {
-"t": 34.34,
+"t": 34.74,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -786,7 +802,7 @@
 }
 },
 {
-"t": 34.64,
+"t": 35.05,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -794,7 +810,7 @@
 }
 },
 {
-"t": 34.94,
+"t": 35.36,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -802,7 +818,7 @@
 }
 },
 {
-"t": 35.24,
+"t": 35.68,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -810,7 +826,7 @@
 }
 },
 {
-"t": 35.55,
+"t": 35.99,
 "event": {
 "type": "interim",
 "speaker": "Asha",
@@ -818,7 +834,7 @@
 }
 },
 {
-"t": 35.55,
+"t": 35.99,
 "event": {
 "type": "speaking",
 "speaker": "Asha",
@@ -826,9 +842,10 @@
 }
 },
 {
-"t": 35.55,
+"t": 35.99,
 "event": {
 "type": "line",
+"id": 10,
 "speaker": "Asha",
 "text": "Nova and Rex, should we book now or later?",
 "ai": false,
@@ -836,16 +853,16 @@
 }
 },
 {
-"t": 35.55,
+"t": 35.99,
 "event": {
 "type": "decision",
 "outcome": "wait",
-"why": "called by name; needs 0.3s of silence",
+"why": "Asha called Nova and Rex; needs 0.3s of silence",
 "agent": "Nova"
 }
 },
 {
-"t": 35.89,
+"t": 36.31,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -853,16 +870,16 @@
 }
 },
 {
-"t": 35.89,
+"t": 36.31,
 "event": {
 "type": "decision",
 "outcome": "speak",
-"why": "called by name",
+"why": "Asha called Nova and Rex",
 "agent": "Nova"
 }
 },
 {
-"t": 36.69,
+"t": 37.12,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -870,7 +887,7 @@
 }
 },
 {
-"t": 41.22,
+"t": 41.68,
 "event": {
 "type": "state",
 "agent": "Nova",
@@ -878,9 +895,10 @@
 }
 },
 {
-"t": 41.22,
+"t": 41.68,
 "event": {
 "type": "line",
+"id": 11,
 "speaker": "Nova",
 "text": "Book now. Prices only go up, and a fixed date gets people to commit.",
 "ai": true,
@@ -888,7 +906,7 @@
 }
 },
 {
-"t": 41.54,
+"t": 42.0,
 "event": {
 "type": "state",
 "agent": "Rex",
@@ -896,16 +914,16 @@
 }
 },
 {
-"t": 41.54,
+"t": 42.0,
 "event": {
 "type": "decision",
 "outcome": "speak",
-"why": "called by name",
+"why": "Asha called Nova and Rex",
 "agent": "Rex"
 }
 },
 {
-"t": 42.34,
+"t": 42.81,
 "event": {
 "type": "state",
 "agent": "Rex",
@@ -913,7 +931,7 @@
 }
 },
 {
-"t": 47.53,
+"t": 48.03,
 "event": {
 "type": "state",
 "agent": "Rex",
@@ -921,9 +939,10 @@
 }
 },
 {
-"t": 47.53,
+"t": 48.03,
 "event": {
 "type": "line",
+"id": 12,
 "speaker": "Rex",
 "text": "Or you lose the deposit when two people drop out. Get a yes from everyone first.",
 "ai": true,

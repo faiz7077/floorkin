@@ -4,6 +4,15 @@ Group calls with AI participants that know when to speak, when to stay quiet, an
 
 One conductor hears every person on a separate audio track, keeps one shared transcript, and decides which AI may speak. The AIs never decide for themselves, so they can't talk over each other or loop.
 
+## What it does
+
+- Up to 5 people and 2 AIs, Nova and Rex, in one voice call. People join from a link, in the browser.
+- The AIs answer to their names, follow up without being named again, debate each other when asked, and stop when talked over.
+- Every choice to speak or stay quiet is shown, with the reason.
+- Type instead of talking, get shared notes, and download the transcript. Nothing is stored after the call.
+- Muting releases the microphone. A reconnect never turns a muted mic back on.
+- Speech-to-text only runs while someone is talking, which keeps long calls cheap.
+
 ## Run it
 
 You need Node 20.9+, [uv](https://docs.astral.sh/uv/) and a free [LiveKit Cloud](https://cloud.livekit.io) project. The AI model (DeepSeek), speech-to-text and voices all run on LiveKit's included credits.
@@ -28,7 +37,7 @@ The two parts run in different places. They only meet through LiveKit, so deploy
 
 **Agent:** install the [LiveKit CLI](https://docs.livekit.io/reference/developer-tools/livekit-cli/), then run `lk cloud auth` and, from `agent/`, `lk agent create`. After later changes, run `lk agent deploy`. LiveKit fills in its own keys.
 
-Use the same LiveKit project for both, and don't leave a local agent running, or it will take some of the calls.
+Use the same LiveKit project for both. To run the app locally without touching the live one, set `AGENT_NAME=floorkin-dev` in `agent/.env`; otherwise a local agent takes some of the live calls.
 
 ## Test
 

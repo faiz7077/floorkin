@@ -19,6 +19,7 @@ class Config:
     max_agent_turns: int = 2  # in a row, before a human must speak
     min_confidence: float = 0.7
     answer_window: float = 10.0  # how long an agent's question stays "open"
+    late_words: float = 1.0  # transcription can trail the voice by this much
     noise_timeout: float = 1.5  # sound but no words: treat as a cough
     stale_speaker: float = 8.0  # no words for this long: speaker's end was missed
     pending_ttl: float = 20.0
@@ -92,6 +93,7 @@ class Active:
     agent: str
     turn: int
     source: Pending
+    t: float = 0.0  # when it was given the floor
     started: bool = False  # audio is audible
     stopping: bool = False
     ducked_at: float | None = None
@@ -106,6 +108,8 @@ class FloorManager:
         self.humans: list[str] = []
         self.timeline: list[Line] = []
         self.speaking: dict[str, float] = {}  # person -> last sign of life
+        self._began: dict[str, float] = {}  # person -> start of what they last said
+        self._ended: dict[str, float] = {}
         self.quiet_since = 0.0
         self.pending: Pending | None = None
         self.active: Active | None = None
@@ -137,6 +141,8 @@ class FloorManager:
 
     # ---------- human speech ----------
     def speech_start(self, t: float, person: str) -> list[Action]:
+        if person not in self.speaking:
+            self._began[person] = t
         self.speaking[person] = t
         a = self.active
         if a and not a.stopping and a.ducked_at is None:
@@ -145,14 +151,20 @@ class FloorManager:
         return []
 
     def interim(self, t: float, person: str, text: str) -> list[Action]:
+        if person not in self.speaking and t - self._ended.get(person, float("-inf")) < self.cfg.late_words:
+            return self._barge(person, text, final=False)  # words catching up with a voice that stopped
         out = [] if person in self.speaking else self.speech_start(t, person)
         self.speaking[person] = t
         return out + self._barge(person, text, final=False)
 
     def speech_end(self, t: float, person: str) -> list[Action]:
         if self.speaking.pop(person, None) is not None:
-            self.quiet_since = t
+            self.quiet_since = self._ended[person] = t
         return []
+
+    def typed(self, t: float, person: str, text: str) -> list[Action]:
+        self._began[person] = t
+        return self.final(t, person, text)
 
     def final(self, t: float, person: str, text: str) -> list[Action]:
         """A finished piece of transcript. Speech may still be going on."""
@@ -196,8 +208,15 @@ class FloorManager:
         people = called(text, others)
         self._asked = None
 
+        first = self.pending
+        if first and first.kind == "named" and first.by != person and self._before(person, first.t):
+            # They were already talking when someone else called an agent, so this isn't a reply to
+            # that question and must not cancel it.
+            first.agents += [a for a in agents if a not in first.agents]
+            first.t = t
+            return [Decision("wait", f"{first.by} asked first", first.agents[0])]
         if agents:
-            return self._queue(t, agents, self.cfg.wait_named, "called by name", person)
+            return self._queue(t, agents, self.cfg.wait_named, f"{person} called {' and '.join(agents)}", person)
         if people:
             self.pending = None
             return [Decision("quiet", f"{person} is talking to {people[0]}")]
@@ -237,6 +256,10 @@ class FloorManager:
         self.pending = Pending(agents, wait, reason, by, t, kind)
         return [Decision("wait", f"{reason}; needs {wait:g}s of silence", agents[0])]
 
+    def _before(self, person: str, t: float) -> bool:
+        """Did this person start what they are saying before time t?"""
+        return self._began.get(person, float("inf")) < t
+
     # ---------- interruptions ----------
     def _barge(self, person: str, text: str, final: bool) -> list[Action]:
         a = self.active
@@ -244,6 +267,10 @@ class FloorManager:
             return []
         # One unfinished word may still turn into "yeah, right"; wait for more.
         if not final and len(text.split()) < 2 and not is_stop(text, self.agents):
+            return []
+        # Someone else's words from before this turn, transcribed late. Not an interruption.
+        late = person not in self.speaking and a.source.by != person and self._before(person, a.t)
+        if late and not is_stop(text, self.agents):
             return []
         return self._stop(f"{person} interrupted")
 
@@ -310,7 +337,7 @@ class FloorManager:
         if p.kind == "volunteer":
             self._last_volunteer = t
         self._turn += 1
-        self.active = Active(p.agents[0], self._turn, p)
+        self.active = Active(p.agents[0], self._turn, p, t)
         return [
             Speak(p.agents[0], self._turn, p.reason),
             Decision("speak", p.reason, p.agents[0]),

@@ -253,6 +253,74 @@ def test_mute_button():
     assert s.spoke == ["Nova"]
 
 
+# ---------- people talking over each other ----------
+def overlap(s, words):
+    """Asha asks Nova something while Ben is still finishing a sentence of his own."""
+    s.do(s.fm.speech_start(s.t, "Asha"))
+    s.wait(1)
+    s.do(s.fm.speech_start(s.t, "Ben"))
+    s.wait(1)
+    s.do(s.fm.speech_end(s.t, "Asha"))
+    s.do(s.fm.final(s.t, "Asha", "Nova, what is the capital of Australia?"))
+    s.wait(1)
+    s.do(s.fm.speech_end(s.t, "Ben"))
+    s.do(s.fm.final(s.t, "Ben", words))
+    s.wait(1)
+
+
+def test_a_question_survives_someone_else_finishing_their_sentence():
+    s = Sim()
+    overlap(s, "I will send them tonight, Priya.")
+    assert s.spoke == ["Nova"] and not s.of(AskJudge)
+
+
+def test_two_people_calling_different_agents_both_get_answers():
+    s = Sim()
+    overlap(s, "Rex, what's wrong with my plan?")
+    assert s.spoke == ["Nova"]
+    s.reply("Canberra.")
+    s.wait(1)
+    assert s.spoke == ["Nova", "Rex"]
+
+
+def test_a_real_answer_from_a_person_still_cancels_the_question():
+    s = Sim()
+    s.do(s.fm.speech_start(s.t, "Asha"))
+    s.do(s.fm.speech_end(s.t, "Asha"))
+    s.do(s.fm.final(s.t, "Asha", "Nova, what is the capital of Australia?"))
+    s.wait(0.2)
+    s.say("Ben", "It's Canberra.")  # started after the question
+    s.wait(3)
+    assert s.spoke == [] and s.of(AskJudge)
+
+
+def test_words_transcribed_late_do_not_interrupt():
+    s = Sim()
+    s.do(s.fm.speech_start(s.t, "Ben"))
+    s.wait(1)
+    s.do(s.fm.speech_start(s.t, "Asha"))
+    s.wait(1)
+    s.do(s.fm.speech_end(s.t, "Ben"))
+    s.do(s.fm.speech_end(s.t, "Asha"))
+    s.do(s.fm.final(s.t, "Asha", "Nova, are you there?"))
+    s.wait(0.4)
+    assert s.spoke == ["Nova"]
+    s.do(s.fm.interim(s.t, "Ben", "I will send them"))
+    s.do(s.fm.final(s.t, "Ben", "I will send them tonight."))
+    assert not s.of(Stop) and not s.fm.speaking
+
+
+def test_late_stop_still_stops():
+    s = Sim()
+    s.do(s.fm.speech_start(s.t, "Ben"))
+    s.do(s.fm.speech_end(s.t, "Ben"))
+    s.do(s.fm.final(s.t, "Asha", "Nova, tell us a story."))
+    s.wait(0.5)
+    assert s.spoke == ["Nova"]
+    s.do(s.fm.final(s.t, "Ben", "Stop."))
+    assert len(s.of(Stop)) == 1
+
+
 def test_random_chaos_never_breaks_the_rules():
     lines = ["Nova, go on", "yeah", "Priya, your view?", "what about cost?", "stop", "Nova and Rex, discuss"]
     for seed in range(200):

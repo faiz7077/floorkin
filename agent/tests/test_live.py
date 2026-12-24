@@ -1,6 +1,7 @@
 """The real conductor and mouth, with fake voice, model and speaker."""
 
 import asyncio
+import json
 import time
 
 import numpy as np
@@ -53,6 +54,11 @@ class FakeBrain:
 
     async def judge(self, lines, people):
         return Verdict("none", None, 1.0, "people talking")
+
+    async def notes(self, lines):
+        if self.fail:
+            raise RuntimeError("model down")
+        return "Summary"
 
     async def reply(self, agent, reason, lines, people):
         if self.fail:
@@ -137,3 +143,37 @@ async def test_a_failing_model_frees_the_floor():
         await call.until(type="decision", outcome="error")
         await asyncio.sleep(0.05)
         assert call.c.fm.active is None
+
+
+async def test_typed_messages_get_answers():
+    async with Call(text="Short.") as call:
+        call.c.typed("Asha", "  Nova,\n count. ")
+        call.c.typed("Asha", "flood")  # too soon after the last one
+        await call.until(type="line", speaker="Nova")
+        assert [e["text"] for e in call.events if e["type"] == "line"] == ["Nova, count.", "Short."]
+
+
+async def test_snapshot_always_fits_in_one_message():
+    async with Call() as call:
+        call.c.set_muted(True)
+        for i in range(60):
+            call.c.final("Asha", f"{i} " + "x" * 490)
+        call.c.snapshot()
+        shot = [e for e in call.events if e["type"] == "snapshot"][-1]
+        assert len(json.dumps(shot)) < 15_000
+        assert shot["lines"][-1]["id"] == 59 and len(shot["lines"]) > 10
+
+
+async def test_notes_are_shared_and_failures_are_explained():
+    async with Call() as call:
+        call.c.write_notes()  # nothing said yet
+        assert not [e for e in call.events if e["type"] == "notes"]
+        call.c.final("Asha", "I'll book the hall.")
+        call.c.write_notes()
+        await call.until(type="notes", text="Summary", busy=False)
+        call.c.brain.fail = True
+        call.c.write_notes()
+        await call.until(type="trouble", code="notes")
+        await asyncio.sleep(0.02)
+        last = [e for e in call.events if e["type"] == "notes"][-1]
+        assert last["text"] == "Summary" and not last["busy"]  # the old notes stay

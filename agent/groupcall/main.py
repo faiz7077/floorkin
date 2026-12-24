@@ -19,9 +19,10 @@ load_dotenv()
 log = logging.getLogger("groupcall")
 TOPIC = "groupcall"
 # With a name, the agent joins only rooms that ask for it (see web/app/api/token), not every
-# room in the LiveKit project.
-AGENT_NAME = "floorkin"
+# room in the LiveKit project. Use another name locally to keep test calls off the live agent.
+AGENT_NAME = os.getenv("AGENT_NAME") or "floorkin"
 EMPTY_ROOM_SECONDS = 20
+IDLE_SECONDS = 15 * 60  # leave a call where nobody has spoken for this long
 server = AgentServer()
 
 
@@ -76,13 +77,24 @@ async def entrypoint(ctx: JobContext) -> None:
                 log.warning("could not send event: %r", e)
 
     await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
+    if any(p.identity.startswith("ai-") for p in ctx.room.remote_participants.values()):
+        log.warning("the AI participants are already here")
+        ctx.shutdown("already running")
+        return
     connected = await asyncio.gather(*(connect_mouth(p, ctx.room.name) for p in PERSONAS))
     mouths = {p.name: mouth for p, (_, mouth) in zip(PERSONAS, connected)}
     conductor = Conductor([p.name for p in PERSONAS], Brain(PERSONAS), mouths, outbox.put_nowait)
 
     vad = inference.VAD(min_silence_duration=0.3)
-    stt = inference.STT("deepgram/nova-3", language=os.getenv("STT_LANGUAGE", "multi"))
-    names: dict[str, str] = {}  # identity -> name used in the transcript
+    names = conductor.names
+
+    def open_stt():
+        # Knowing the names stops "Nova and Rex" being heard as "Notheran regs". The 100 ms pause
+        # keeps "Nova, what is..." in one piece; the default of 25 ms cuts it after the name.
+        hints = {"keyterm": [*mouths, *names.values()], "endpointing": 100}
+        language = os.getenv("STT_LANGUAGE", "multi")
+        return inference.STT("deepgram/nova-3", language=language, extra_kwargs=hints).stream()
+
     ears: dict[str, asyncio.Task] = {}  # track sid -> listener
 
     def add(p: rtc.RemoteParticipant) -> None:
@@ -100,7 +112,7 @@ async def entrypoint(ctx: JobContext) -> None:
     def subscribed(track, publication, p: rtc.RemoteParticipant) -> None:
         if is_human(p) and track.kind == rtc.TrackKind.KIND_AUDIO and track.sid not in ears:
             add(p)
-            ears[track.sid] = spawn(listen(track, names[p.identity], conductor, vad, stt))
+            ears[track.sid] = spawn(listen(track, names[p.identity], conductor, vad, open_stt))
 
     def unsubscribed(track, publication, p) -> None:
         if task := ears.pop(track.sid, None):
@@ -109,7 +121,16 @@ async def entrypoint(ctx: JobContext) -> None:
     async def close_if_empty() -> None:
         await asyncio.sleep(EMPTY_ROOM_SECONDS)
         if not names:
+            # Closing the room means the next person to open the link gets fresh AIs too.
+            await ctx.delete_room()
             ctx.shutdown("everyone left")
+
+    async def leave_if_idle() -> None:
+        while conductor.clock() - conductor.last_heard < IDLE_SECONDS:
+            await asyncio.sleep(10)
+        outbox.put_nowait({"type": "asleep"})
+        await asyncio.sleep(1)  # let the message out
+        ctx.shutdown("nobody is talking")
 
     def left(p: rtc.RemoteParticipant) -> None:
         if name := names.pop(p.identity, None):
@@ -124,8 +145,16 @@ async def entrypoint(ctx: JobContext) -> None:
             message = json.loads(packet.data)
         except ValueError:
             return
-        if isinstance(message, dict) and message.get("type") == "mute_ai":
-            conductor.set_muted(bool(message.get("muted")))
+        name = names.get(packet.participant.identity)
+        match message:
+            case {"type": "mute_ai", "muted": bool(muted)}:
+                conductor.set_muted(muted)
+            case {"type": "say", "text": str(text)} if name:
+                conductor.typed(name, text)
+            case {"type": "notes"}:
+                conductor.write_notes()
+            case {"type": "hello"}:  # a page that just opened or reconnected
+                conductor.snapshot()
 
     ctx.room.on("participant_connected", add)
     ctx.room.on("participant_disconnected", left)
@@ -147,6 +176,7 @@ async def entrypoint(ctx: JobContext) -> None:
     ctx.add_shutdown_callback(cleanup)
     spawn(send())
     spawn(conductor.run())
+    spawn(leave_if_idle())
 
 
 if __name__ == "__main__":
