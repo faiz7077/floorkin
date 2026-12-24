@@ -226,6 +226,7 @@ def test_stop_command_gets_no_reply():
 
 def test_text_rules():
     assert is_backchannel("Uh-huh, okay") and not is_backchannel("okay but why")
+    assert is_stop("Wait. Stop.", ["Nova"]) and is_stop("Nova, wait, that's enough", ["Nova"])
     assert is_stop("Stop, stop!", ["Nova"]) and not is_stop("stop by the shop", ["Nova"])
 
 

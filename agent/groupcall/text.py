@@ -12,7 +12,7 @@ BACKCHANNELS = {
 }
 STOPS = {
     "stop", "stop it", "stop talking", "wait", "hold on", "hang on", "one second", "quiet",
-    "be quiet", "shush", "enough", "pause", "ruko", "ruk jao", "bas",
+    "be quiet", "shush", "enough", "that's enough", "that is enough", "pause", "ruko", "ruk jao", "bas",
 }
 
 
@@ -20,27 +20,27 @@ def normalise(text: str) -> str:
     return " ".join(re.sub(r"[^\w\s']", " ", text.lower().replace("-", " ")).split())
 
 
+def _only(words: list[str], phrases: set[str]) -> bool:
+    """True when the words can be split entirely into the given phrases."""
+    if not words:
+        return True
+    return any(
+        " ".join(words[:n]) in phrases and _only(words[n:], phrases)
+        for n in range(1, min(3, len(words)) + 1)
+    )
+
+
 def is_backchannel(text: str) -> bool:
     """True when the whole utterance is made of listening noises ("yeah, right")."""
     words = normalise(text).split()
-    i = 0
-    while i < len(words):
-        for size in (2, 1):
-            if " ".join(words[i : i + size]) in BACKCHANNELS and i + size <= len(words):
-                i += size
-                break
-        else:
-            return False
-    return bool(words)
+    return bool(words) and _only(words, BACKCHANNELS)
 
 
 def is_stop(text: str, names: list[str]) -> bool:
-    words = [w for w in normalise(text).split() if w not in {n.lower() for n in names}]
-    words = [w for w in words if w not in {"hey", "ok", "okay", "please"}]
-    half = len(words) // 2
-    if half and len(words) % 2 == 0 and words[:half] == words[half:]:  # "stop stop"
-        words = words[:half]
-    return " ".join(words) in STOPS
+    """True when the whole utterance only asks an agent to stop ("Nova, wait, stop")."""
+    ignore = {n.lower() for n in names} | {"hey", "ok", "okay", "please"}
+    words = [w for w in normalise(text).split() if w not in ignore]
+    return bool(words) and _only(words, STOPS)
 
 
 def called(text: str, names: list[str]) -> list[str]:

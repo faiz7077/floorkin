@@ -46,6 +46,7 @@ def parse_verdict(text: str) -> Verdict:
 class LiveKitModel:
     def __init__(self, model: str):
         self.llm = inference.LLM(model)
+        self.llm.prewarm()  # connect now, not during the first question
 
     async def stream(self, system: str, user: str, max_tokens: int) -> AsyncIterator[str]:
         context = llm.ChatContext.empty()

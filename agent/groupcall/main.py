@@ -38,6 +38,7 @@ async def connect_mouth(persona: Persona, room_name: str) -> tuple[rtc.Room, Mou
     room = rtc.Room()
     await room.connect(os.environ["LIVEKIT_URL"], token, rtc.RoomOptions(auto_subscribe=False))
     tts = inference.TTS("cartesia/sonic-3", voice=persona.voice)
+    tts.prewarm()
     source = rtc.AudioSource(tts.sample_rate, tts.num_channels, queue_size_ms=200)
     track = rtc.LocalAudioTrack.create_audio_track("voice", source)
     await room.local_participant.publish_track(

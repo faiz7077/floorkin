@@ -17,4 +17,8 @@ No keys yet? Step 3 alone lets you open http://localhost:3000/replay for a sampl
 
 ## Test
 
-`cd agent && uv run pytest`
+- Fast checks, no keys needed: `cd agent && uv run pytest`
+- Every live service once: `cd agent && uv run python -m scripts.check`
+- A real call with two scripted callers (start the AI participants first): `cd agent && uv run python -m scripts.call_test`
+
+The last two use a little of your LiveKit credit.
